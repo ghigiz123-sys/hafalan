@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafizh Juz 30 — Game & Murojaah Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri / Scheherazade New -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Scheherazade New"', '"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f8f4ea',
+                            200: '#efe7d6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Islamic Geometric Pattern Background */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(5, 150, 105, 0.08) 1.5px, transparent 1.5px), radial-gradient(rgba(217, 119, 6, 0.06) 1.5px, #fdfbf7 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        .dark .islamic-pattern {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.09) 1.5px, transparent 1.5px), radial-gradient(rgba(245, 158, 11, 0.06) 1.5px, #021c16 1.5px);
+        }
+
+        /* Arabic Typography Polish */
+        .arabic-text {
+            font-family: 'Scheherazade New', 'Amiri', serif;
+            line-height: 2.25;
+            direction: rtl;
+            word-spacing: 3px;
+        }
+
+        /* Blur Toggle for Murojaah */
+        .ayah-blurred {
+            filter: blur(8px);
+            user-select: none;
+            transition: filter 0.3s ease;
+        }
+        .ayah-blurred:hover {
+            filter: blur(4px);
+        }
+
+        /* Audio Wave Bars Animation */
+        @keyframes soundWave {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .wave-bar {
+            width: 3.5px;
+            border-radius: 9999px;
+            background-color: currentColor;
+            height: 6px;
+        }
+        .playing .wave-bar:nth-child(1) { animation: soundWave 0.7s infinite ease-in-out 0.0s; }
+        .playing .wave-bar:nth-child(2) { animation: soundWave 0.7s infinite ease-in-out 0.15s; }
+        .playing .wave-bar:nth-child(3) { animation: soundWave 0.7s infinite ease-in-out 0.3s; }
+        .playing .wave-bar:nth-child(4) { animation: soundWave 0.7s infinite ease-in-out 0.45s; }
+        .playing .wave-bar:nth-child(5) { animation: soundWave 0.7s infinite ease-in-out 0.2s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(5, 150, 105, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(5, 150, 105, 0.6); }
+
+        /* Card & Button Animations */
+        .btn-press { transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s ease; }
+        .btn-press:active { transform: scale(0.97); }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="islamic-pattern text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast / Notification Banner (Replaces alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-cream-50/85 dark:bg-emerald-950/85 border-b border-emerald-900/10 dark:border-emerald-500/15">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <button onclick="app.navigate('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-gold-300 flex items-center justify-center shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3L14.5 8.5L20.5 9.2L16 13.5L17.2 19.5L12 16.5L6.8 19.5L8 13.5L3.5 9.2L9.5 8.5L12 3Z" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-emerald-900 dark:text-emerald-50 leading-none">
+                        Hafizh <span class="text-gold-600 dark:text-gold-400">Juz 30</span>
+                    </h1>
+                    <p class="text-[11px] font-medium text-emerald-700/75 dark:text-emerald-300/70 mt-0.5">Murojaah & Tahfizh Interaktif</p>
+                </div>
+            </button>
+
+            <!-- Gamification Status Bar -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Rank Badge (Hidden on very small screens) -->
+                <div id="header-rank" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-700 dark:text-gold-300 text-xs font-bold">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    <span id="rank-label">Pemula</span>
+                </div>
+
+                <!-- Streak -->
+                <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 dark:text-orange-400 text-xs font-bold" title="Streak Jawaban Benar">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 fill-current"></i>
+                    <span id="header-streak">0</span>
+                </div>
+
+                <!-- Score -->
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600/10 dark:bg-emerald-500/15 border border-emerald-600/20 text-emerald-800 dark:text-emerald-300 text-xs font-bold" title="Total Poin Hafalan">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-500"></i>
+                    <span id="header-score">0</span>
+                </div>
+
+                <!-- Settings / Qari & Theme -->
+                <button onclick="app.toggleSettingsModal()" class="p-2 rounded-xl bg-white dark:bg-emerald-900/60 border border-slate-200 dark:border-emerald-700/50 text-slate-600 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-800 transition-colors" title="Pengaturan Qari & Tampilan">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+                <button onclick="app.toggleTheme()" class="p-2 rounded-xl bg-white dark:bg-emerald-900/60 border border-slate-200 dark:border-emerald-700/50 text-slate-600 dark:text-gold-300 hover:bg-emerald-50 dark:hover:bg-emerald-800 transition-colors" title="Ubah Tema Terang/Gelap">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        <!-- Dynamic Views Rendered Here -->
+    </main>
+
+    <!-- Persistent Audio Player Bar (Shown during active audio playback or game) -->
+    <div id="global-audio-bar" class="hidden sticky bottom-0 z-30 bg-white/95 dark:bg-emerald-950/95 backdrop-blur-lg border-t border-emerald-900/10 dark:border-emerald-500/20 shadow-2xl">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Surah & Wave Info -->
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <div class="flex items-center gap-3">
+                    <div id="audio-wave-indicator" class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center gap-0.5 px-2">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+                    <div>
+                        <p id="audio-track-title" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white leading-tight">Murottal Juz 30</p>
+                        <p id="audio-qari-name" class="text-[11px] text-emerald-700 dark:text-emerald-300">Syaikh Mishary Rashid Alafasy</p>
+                    </div>
+                </div>
+
+                <!-- Speed Control Mobile -->
+                <button onclick="audioEngine.cycleSpeed()" class="sm:hidden px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-emerald-900 text-xs font-bold text-emerald-800 dark:text-emerald-200 border border-slate-200 dark:border-emerald-700">
+                    <span class="speed-label">1.0x</span>
+                </button>
+            </div>
+
+            <!-- Controls & Progress -->
+            <div class="flex items-center gap-3 w-full sm:flex-1 max-w-md">
+                <button onclick="audioEngine.replay()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-emerald-900 text-slate-600 dark:text-emerald-300 transition-colors" title="Ulangi Ayat">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+                <button id="btn-main-play" onclick="audioEngine.togglePlay()" class="w-10 h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/25 btn-press">
+                    <i id="icon-main-play" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                </button>
+                <button id="btn-loop-toggle" onclick="audioEngine.toggleLoop()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-emerald-900 text-slate-400 transition-colors" title="Mode Ulang Terus-menerus (Loop)">
+                    <i data-lucide="repeat" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Progress Bar -->
+                <div class="flex-1 flex items-center gap-2">
+                    <div id="audio-progress-bg" onclick="audioEngine.seek(event)" class="flex-1 h-2 bg-slate-200 dark:bg-emerald-900 rounded-full overflow-hidden cursor-pointer relative">
+                        <div id="audio-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 to-gold-500 w-0 transition-all duration-100"></div>
+                    </div>
+                    <span id="audio-time-display" class="text-[11px] font-mono text-slate-500 dark:text-emerald-300/80 w-10 text-right">0:00</span>
+                </div>
+            </div>
+
+            <!-- Speed Control Desktop -->
+            <button onclick="audioEngine.cycleSpeed()" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-emerald-900 hover:bg-emerald-100 dark:hover:bg-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-200 border border-slate-200 dark:border-emerald-700 transition-colors" title="Kecepatan Bacaan">
+                <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                <span class="speed-label">1.0x</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-emerald-950 border border-emerald-900/15 dark:border-emerald-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-emerald-800/60">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-emerald-600 dark:text-gold-400"></i>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Pengaturan Hafalan</h3>
+                </div>
+                <button onclick="app.toggleSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-emerald-900">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="py-5 space-y-5">
+                <!-- Qari Selection -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-emerald-300/80 mb-2">Pilihan Qari Murottal</label>
+                    <div class="grid grid-cols-1 gap-2" id="qari-selector-list">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Sound Effects Toggle -->
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-emerald-900/40 border border-slate-200/70 dark:border-emerald-800">
+                    <div>
+                        <p class="text-sm font-bold text-slate-800 dark:text-white">Efek Suara Interaksi</p>
+                        <p class="text-xs text-slate-500 dark:text-emerald-300/70">Suara notifikasi saat jawaban benar/salah</p>
+                    </div>
+                    <button id="toggle-sfx-btn" onclick="app.toggleSfx()" class="w-12 h-6 rounded-full bg-emerald-600 p-1 transition-colors flex items-center">
+                        <span id="toggle-sfx-dot" class="w-4 h-4 rounded-full bg-white shadow transform translate-x-6 transition-transform"></span>
+                    </button>
+                </div>
+
+                <!-- Reset Progress -->
+                <div class="pt-2 border-t border-slate-100 dark:border-emerald-800/60 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-600 dark:text-emerald-200">Reset Progres & Skor</p>
+                        <p class="text-[11px] text-slate-400">Hapus riwayat hafalan lokal</p>
+                    </div>
+                    <button onclick="app.confirmResetProgress()" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-100 transition-colors">
+                        Reset Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Replaces window.confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-emerald-950 border border-emerald-900/15 dark:border-emerald-500/20 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-pop text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h4 id="confirm-title" class="font-bold text-lg text-slate-900 dark:text-white mb-1">Konfirmasi</h4>
+            <p id="confirm-message" class="text-sm text-slate-600 dark:text-emerald-200/80 mb-5">Apakah Anda yakin?</p>
+            <div class="flex items-center gap-3">
+                <button onclick="app.closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-emerald-900 text-slate-700 dark:text-emerald-200 font-bold text-sm hover:bg-slate-200 transition-colors">Batal</button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition-colors">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="quran-audio-element" preload="auto"></audio>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. MASTER METADATA JUZ 30 (SURAH 78 AN-NABA SAMPAI 114 AN-NAS)
+         * ============================================================================
+         */
+        const JUZ_30_SURAHS = [
+            { number: 78, name: "An-Naba'", arabic: "النبإ", meaning: "Berita Besar", ayahs: 40, startGlobal: 5673 },
+            { number: 79, name: "An-Nazi'at", arabic: "النازعات", meaning: "Malaikat yang Mencabut", ayahs: 46, startGlobal: 5713 },
+            { number: 80, name: "'Abasa", arabic: "عبس", meaning: "Ia Bermuka Masam", ayahs: 42, startGlobal: 5759 },
+            { number: 81, name: "At-Takwir", arabic: "التكوير", meaning: "Menggulung", ayahs: 29, startGlobal: 5801 },
+            { number: 82, name: "Al-Infitar", arabic: "الإنفطار", meaning: "Terbelah", ayahs: 19, startGlobal: 5830 },
+            { number: 83, name: "Al-Mutaffifin", arabic: "المطففين", meaning: "Orang-orang yang Curang", ayahs: 36, startGlobal: 5849 },
+            { number: 84, name: "Al-Insyiqaq", arabic: "الإنشقاق", meaning: "Terbelah", ayahs: 25, startGlobal: 5885 },
+            { number: 85, name: "Al-Buruj", arabic: "البروج", meaning: "Gugusan Bintang", ayahs: 22, startGlobal: 5910 },
+            { number: 86, name: "At-Tariq", arabic: "الطارق", meaning: "Yang Datang di Malam Hari", ayahs: 17, startGlobal: 5932 },
+            { number: 87, name: "Al-A'la", arabic: "الأعلى", meaning: "Yang Paling Tinggi", ayahs: 19, startGlobal: 5949 },
+            { number: 88, name: "Al-Ghasyiyah", arabic: "الغاشية", meaning: "Hari Pembalasan", ayahs: 26, startGlobal: 5968 },
+            { number: 89, name: "Al-Fajr", arabic: "الفجر", meaning: "Fajar", ayahs: 30, startGlobal: 5994 },
